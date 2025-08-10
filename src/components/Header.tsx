@@ -97,9 +97,7 @@ const Header = ({ onCartOpen, onModalSearch, modalSearch }: HeaderProps) => {
                   >
                     Lịch sử đơn hàng
                   </button>
-                  <button className="text-left cursor-pointer px-2 py-1">
-                    Profile
-                  </button>
+                 
                   <button
                     onClick={() => handleLogout()}
                     className="text-left cursor-pointer px-2 py-1"

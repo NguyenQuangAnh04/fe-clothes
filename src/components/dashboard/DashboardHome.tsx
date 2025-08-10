@@ -1,28 +1,35 @@
-import React from "react";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
-
-const data = [
-  { date: "01 Aug", revenue: 4000, orders: 24 },
-  { date: "02 Aug", revenue: 3000, orders: 22 },
-  { date: "03 Aug", revenue: 5000, orders: 30 },
-  { date: "04 Aug", revenue: 4000, orders: 25 },
-  { date: "05 Aug", revenue: 3500, orders: 20 },
-  { date: "06 Aug", revenue: 4500, orders: 28 },
-  { date: "07 Aug", revenue: 6000, orders: 35 },
-];
+import { useEffect, useState } from "react";
+import api from "../../api/axiosClient";
 
 const DashboardHome = () => {
-  // Giả sử số liệu tổng
-  const totalOrders = 184;
-  const totalRevenue = 30000;
-  const newCustomers = 45;
+  const [stats, setStats] = useState({
+    totalOrders: 0,
+    totalRevenue: 0,
+    newCustomers: 0,
+  });
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const res = await api.get("/admin/dashboard/summary");
+        setStats(res.data);
+      } catch {
+        // Xử lý lỗi nếu cần
+      }
+    };
+    fetchStats();
+  }, []);
+
+  // Dữ liệu biểu đồ vẫn dùng cứng, hoặc fetch thêm nếu backend có
+  //   const data = [
+  //     { date: "01 Aug", revenue: 4000, orders: 24 },
+  //     { date: "02 Aug", revenue: 3000, orders: 22 },
+  //     { date: "03 Aug", revenue: 5000, orders: 30 },
+  //     { date: "04 Aug", revenue: 4000, orders: 25 },
+  //     { date: "05 Aug", revenue: 3500, orders: 20 },
+  //     { date: "06 Aug", revenue: 4500, orders: 28 },
+  //     { date: "07 Aug", revenue: 6000, orders: 35 },
+  //   ];
 
   return (
     <div style={{ padding: 20 }}>
@@ -40,7 +47,9 @@ const DashboardHome = () => {
           }}
         >
           <h3>Tổng đơn hàng</h3>
-          <p style={{ fontSize: 24, fontWeight: "bold" }}>{totalOrders}</p>
+          <p style={{ fontSize: 24, fontWeight: "bold" }}>
+            {stats.totalOrders}
+          </p>
         </div>
 
         {/* Card Tổng doanh thu */}
@@ -56,7 +65,7 @@ const DashboardHome = () => {
         >
           <h3>Tổng doanh thu</h3>
           <p style={{ fontSize: 24, fontWeight: "bold" }}>
-            ${totalRevenue.toLocaleString()}
+            ${stats.totalRevenue.toLocaleString()}
           </p>
         </div>
 
@@ -72,12 +81,14 @@ const DashboardHome = () => {
           }}
         >
           <h3>Khách hàng mới</h3>
-          <p style={{ fontSize: 24, fontWeight: "bold" }}>{newCustomers}</p>
+          <p style={{ fontSize: 24, fontWeight: "bold" }}>
+            {stats.newCustomers}
+          </p>
         </div>
       </div>
 
       {/* Biểu đồ doanh thu */}
-      <div style={{ width: "100%", height: 300 }}>
+      {/* <div style={{ width: "100%", height: 300 }}>
         <h3>Doanh thu theo ngày</h3>
         <ResponsiveContainer>
           <BarChart data={data}>
@@ -87,7 +98,7 @@ const DashboardHome = () => {
             <Bar dataKey="revenue" fill="#8884d8" />
           </BarChart>
         </ResponsiveContainer>
-      </div>
+      </div> */}
     </div>
   );
 };
