@@ -9,16 +9,8 @@ import useQuerytCart from "../hook/cart/useQueryCart";
 const HeaderProp = ({ onCartOpen }: HeaderProps) => {
   const navigate = useNavigate();
 
-  const item = [
-    "WOMEN",
-    "PLUS",
-    "MEN",
-    "KIDS",
-    "SHOES",
-    "ACCESSORIES",
-    "BRAND",
-    "SALE",
-  ];
+   const item = ["Trang chủ ", "Sản phẩm", "Thương hiệu"];
+ 
   const { data } = useQuerytCart();
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const handleLogout = () => {
