@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+body {
+    font-family: 'Instrument Sans', sans-serif;
+    background-color: #efefef;
+}
+
+
+.no-spinner::-webkit-outer-spin-button,
+.no-spinner::-webkit-inner-spin-button{
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.no-spinner {
+    -moz-appearance: textfield;
+    /* Firefox */
+}
+
+input:focus {
+   outline: none;
+   box-shadow: none;
+
+}
+
